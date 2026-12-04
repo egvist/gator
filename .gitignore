@@ -1,0 +1,14 @@
+# Compiled binaries
+/gator
+*.exe
+
+# Configuration and credentials
+.gatorconfig.json
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.log

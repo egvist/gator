@@ -1,31 +1,29 @@
 package main
 
 import (
-    "context"
-    "encoding/xml"
-    "fmt"
-    "html"
-    "io"
-    "net/http"
+	"context"
+	"encoding/xml"
+	"fmt"
+	"html"
+	"io"
+	"net/http"
 )
 
 type RSSFeed struct {
-    Channel struct {
-        Title       string    `xml:"title"`
-        Link        string    `xml:"link"`
-        Description string    `xml:"description"`
-        Item        []RSSItem `xml:"item"`
-    } `xml:"channel"`
+	Channel struct {
+		Title       string    `xml:"title"`
+		Link        string    `xml:"link"`
+		Description string    `xml:"description"`
+		Item        []RSSItem `xml:"item"`
+	} `xml:"channel"`
 }
 
 type RSSItem struct {
-	Title 		string `xml:"title"`
-	Link 		string `xml:"link"`
+	Title       string `xml:"title"`
+	Link        string `xml:"link"`
 	Description string `xml:"description"`
-	PubDate 	string `xml:"pubDate"`
+	PubDate     string `xml:"pubDate"`
 }
-
-
 
 func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	request, err := http.NewRequestWithContext(
@@ -44,7 +42,7 @@ func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 
 	response, err := client.Do(request)
 	if err != nil {
-		return nil ,err
+		return nil, err
 	}
 
 	defer response.Body.Close()
@@ -59,7 +57,6 @@ func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 	if err != nil {
 		return nil, err
 	}
-
 
 	var feed RSSFeed
 
@@ -80,7 +77,7 @@ func fetchFeed(ctx context.Context, feedURL string) (*RSSFeed, error) {
 		feed.Channel.Item[i].Title = html.UnescapeString(
 			feed.Channel.Item[i].Title,
 		)
-		
+
 		feed.Channel.Item[i].Description = html.UnescapeString(
 			feed.Channel.Item[i].Description,
 		)
